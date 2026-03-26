@@ -1,0 +1,83 @@
+/* ===============================
+   REGISTRO — style_3.css
+================================*/
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at bottom, #020617, #001a1a);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e2e8f0;
+}
+
+.auth-container {
+    background: rgba(2, 6, 23, 0.9);
+    padding: 40px;
+    border-radius: 18px;
+    width: 340px;
+    border: 1px solid #34d399;
+    box-shadow: 0 0 30px #34d399;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    text-align: center;
+    color: #34d399;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    background: #020617;
+    color: white;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 12px #34d399;
+    outline: none;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #34d399;
+    color: #022c22;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #10b981;
+    box-shadow: 0 0 20px #34d399;
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+a {
+    color: #34d399;
+    text-decoration: none;
+}

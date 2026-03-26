@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style_2.css">
+</head>
+<body>
+<div id="toast-container"></div>
+<div id="lightbox"><button id="lightbox-close" onclick="closeLightbox()">✕</button><img id="lightbox-img" src=""></div>
+
+<div id="msg-ctx">
+    <div class="ctx-item" onclick="ctxReply()">↩️ Responder</div>
+    <div class="ctx-item" onclick="ctxForward()">↪️ Reenviar</div>
+    <div class="ctx-item" id="ctx-star" onclick="ctxStar()">⭐ Destacar</div>
+    <div class="ctx-item" id="ctx-pin"  onclick="ctxPin()">📌 Fijar mensaje</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" onclick="ctxCopy()">📋 Copiar texto</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item danger" onclick="ctxDeleteMe()">🗑 Eliminar para mí</div>
+    <div class="ctx-item danger" id="ctx-del-all" onclick="ctxDeleteAll()" style="display:none">🗑 Eliminar para todos</div>
+</div>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <h1>💬 mensajería</h1>
+            <div class="tabs">
+                <button class="tab active" id="tab-c" onclick="switchTab('c')">Contactos</button>
+                <button class="tab" id="tab-g" onclick="switchTab('g')">Grupos</button>
+            </div>
+        </div>
+        <div class="sidebar-panel active" id="panel-c">
+            <div class="section-label">Usuarios</div>
+            <ul class="sidebar-list" id="contacts-list"><li style="padding:14px 16px;color:var(--muted);font-size:.78rem">Cargando…</li></ul>
+        </div>
+        <div class="sidebar-panel" id="panel-g">
+            <div class="section-label">Grupos <button class="btn-new" id="btn-new-group">+</button></div>
+            <ul class="sidebar-list" id="groups-list"><li style="padding:14px 16px;color:var(--muted);font-size:.78rem">Cargando…</li></ul>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="chat-header">
+            <div class="header-left">
+                <div id="hdr-avatar" class="avatar"></div>
+                <div>
+                    <div id="hdr-title">Selecciona un chat</div>
+                    <div id="hdr-sub"></div>
+                    <div id="hdr-desc"></div>
+                </div>
+                <span id="admin-only-badge">🔒 solo admins</span>
+            </div>
+            <div class="header-actions">
+                <div class="dropdown" id="main-dropdown">
+                    <button class="menu-btn" onclick="toggleDropdown()" title="Opciones">⋮</button>
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <div class="dd-label">General</div>
+                        <button class="dd-item" onclick="toggleNotif();closeDropdown()">🔔 <span id="dd-notif-txt">Activar notificaciones</span></button>
+                        <div class="dd-sep" id="dd-sep-pvt" style="display:none"></div>
+                        <div class="dd-label" id="dd-sec-pvt" style="display:none">Chat privado</div>
+                        <button class="dd-item" id="btn-block" style="display:none" onclick="blockCurrentUser();closeDropdown()">🚫 Bloquear usuario</button>
+                        <button class="dd-item" id="btn-unblock" style="display:none" onclick="unblockCurrentUser();closeDropdown()">✅ Desbloquear usuario</button>
+                        <button class="dd-item danger" id="btn-del-chat" style="display:none" onclick="confirmDeleteChat();closeDropdown()">🗑 Borrar chat</button>
+                        <div class="dd-sep" id="dd-sep-grp" style="display:none"></div>
+                        <div class="dd-label" id="dd-sec-grp" style="display:none">Grupo</div>
+                        <button class="dd-item" id="btn-members" style="display:none" onclick="toggleMembersPanel();closeDropdown()">👥 Ver miembros</button>
+                        <button class="dd-item" id="btn-add-member" style="display:none" onclick="openModal('modal-add-member');closeDropdown()">👤 Añadir miembros</button>
+                        <button class="dd-item" id="btn-edit-desc" style="display:none" onclick="openEditDesc();closeDropdown()">✏️ Editar descripción</button>
+                        <button class="dd-item warn" id="btn-toggle-admin" style="display:none" onclick="toggleAdminOnly();closeDropdown()">🔒 Modo solo admins</button>
+                        <button class="dd-item danger" id="btn-del-grp-chat" style="display:none" onclick="confirmDeleteGroupChat();closeDropdown()">🗑 Borrar mensajes</button>
+                        <button class="dd-item danger" id="btn-del-group" style="display:none" onclick="confirmDeleteGroup();closeDropdown()">🗑 Eliminar grupo</button>
+                        <button class="dd-item warn" id="btn-leave-group" style="display:none" onclick="leaveGroup();closeDropdown()">🚶 Salir del grupo</button>
+                        <div class="dd-sep"></div>
+                        <button class="dd-item danger" onclick="localStorage.clear();location.href='index.html'">🚪 Cerrar sesión</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div style="display:flex;flex:1;overflow:hidden">
+            <div id="output" style="flex:1;padding:18px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;background:var(--bg)">
+                <div class="welcome"><div class="welcome-icon">💬</div><p>Selecciona un contacto o grupo para chatear</p></div>
+            </div>
+            <div id="members-panel">
+                <div class="members-header"><h4>Miembros</h4><button class="btn-close-panel" onclick="toggleMembersPanel()">✕</button></div>
+                <ul class="members-list" id="members-list"></ul>
+            </div>
+        </div>
+
+        <footer class="chat-footer">
+            <div id="reply-bar">
+                <div id="reply-bar-accent"></div>
+                <div id="reply-bar-body">
+                    <div id="reply-bar-name"></div>
+                    <div id="reply-bar-text"></div>
+                </div>
+                <button id="reply-bar-cancel" onclick="cancelReply()">✕</button>
+            </div>
+            <div class="footer-row">
+                <!-- Inputs separados por categoría -->
+                <input type="file" id="fi-doc"   style="display:none" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar">
+                <input type="file" id="fi-media" style="display:none" accept="image/*,video/*" multiple>
+                <input type="file" id="fi-audio" style="display:none" accept="audio/*">
+
+                <!-- Botón 📎 con menú de categorías -->
+                <div class="attach-wrap">
+                    <button class="btn-attach" id="btn-attach" disabled onclick="toggleAttachMenu(event)">📎</button>
+                    <div id="attach-menu">
+                        <button class="am-item" onclick="pickFile('fi-doc')">
+                            <span class="am-icon" style="background:#1e3a5f;color:#60a5fa">📄</span>
+                            Documento
+                        </button>
+                        <button class="am-item" onclick="pickFile('fi-media')">
+                            <span class="am-icon" style="background:#1a3a2a;color:#4ade80">🖼️</span>
+                            Fotos y videos
+                        </button>
+                        <div class="am-sep"></div>
+                        <button class="am-item" onclick="pickFile('fi-audio')">
+                            <span class="am-icon" style="background:#2d1f4a;color:#c084fc">🎵</span>
+                            Audio
+                        </button>
+                    </div>
+                </div>
+
+                <input id="message" type="text" placeholder="Escribe un mensaje…" autocomplete="off" disabled>
+                <button id="send" disabled>Enviar</button>
+            </div>
+        </footer>
+    </div>
+</div>
+
+
+<!-- MODAL REENVIAR -->
+<div id="forward-modal">
+    <div class="forward-box">
+        <div class="forward-header">
+            <span>↪ Reenviar a...</span>
+            <button onclick="closeModal('forward-modal')">✕</button>
+        </div>
+        <div id="forward-list"></div>
+    </div>
+</div>
+
+<!-- MODAL PREVISUALIZACIÓN -->
+<div id="preview-modal">
+    <div class="preview-box">
+        <div class="preview-header">
+            <span id="preview-title">Vista previa</span>
+            <button onclick="cancelPreview()">✕</button>
+        </div>
+        <div class="preview-body" id="preview-body"></div>
+        <div class="preview-footer">
+            <input id="preview-caption" type="text" placeholder="Añade un mensaje (opcional)…">
+            <button id="preview-send-btn" onclick="sendFromPreview()">Enviar ✈</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODALES -->
+<div class="modal-overlay" id="modal-group">
+    <div class="modal-box">
+        <h3>✦ Crear grupo</h3>
+        <input type="text" id="new-group-name" placeholder="Nombre del grupo">
+        <textarea id="new-group-desc" placeholder="Descripción (opcional)" rows="2"></textarea>
+        <input type="text" id="new-group-members" placeholder="Invitar usuarios (separados por coma)">
+        <p class="modal-hint">Tú quedas como administrador.</p>
+        <div class="modal-error" id="err-group"></div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeModal('modal-group')">Cancelar</button>
+            <button class="btn-confirm" id="btn-create-group">Crear</button>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay" id="modal-add-member">
+    <div class="modal-box">
+        <h3>👤 Añadir miembros</h3>
+        <input type="text" id="add-member-input" placeholder="Usernames separados por coma">
+        <div class="modal-error" id="err-member"></div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeModal('modal-add-member')">Cancelar</button>
+            <button class="btn-confirm" id="btn-confirm-member">Añadir</button>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay" id="modal-desc">
+    <div class="modal-box">
+        <h3>✏️ Editar descripción</h3>
+        <textarea id="desc-input" placeholder="Descripción del grupo…" rows="3"></textarea>
+        <div class="modal-error" id="err-desc"></div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeModal('modal-desc')">Cancelar</button>
+            <button class="btn-confirm" id="btn-save-desc">Guardar</button>
+        </div>
+    </div>
+</div>
+<div class="modal-overlay" id="modal-confirm">
+    <div class="modal-box">
+        <h3 id="modal-confirm-title">¿Confirmar?</h3>
+        <p class="modal-hint" id="modal-confirm-body"></p>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeModal('modal-confirm')" style="padding:9px 16px">Cancelar</button>
+            <button class="btn-danger-confirm" id="btn-confirm-action" style="padding:9px 20px;font-size:.85rem">Sí, eliminar</button>
+        </div>
+    </div>
+</div>
+
+<script src="JS/chat.js"></script>
+</body>
+</html>

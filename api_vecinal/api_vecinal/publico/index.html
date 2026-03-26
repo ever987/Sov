@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Vecinal - Registro</title>
+    <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Registrar Evento</h2>
+        
+        <div class="campo-grupo">
+            <label>Título del Evento</label><br>
+            <input type="text" id="t" placeholder="Ej: Junta de Seguridad"><br><br>
+        </div>
+
+        <div class="campo-grupo">
+            <label>Imagen del Evento</label><br>
+            <input type="file" id="input-foto" style="display:none" accept="image/*">
+            <div class="btn-foto-glass" onclick="document.getElementById('input-foto').click()">
+                📷 Seleccionar imagen
+            </div>
+            <p id="status-foto" style="font-size: 0.8rem; color: #00FFFF; margin: 5px 0;"></p>
+            <img id="img-preview" src="" alt="Vista previa">
+        </div>
+
+        <div class="campo-grupo">
+            <label>Descripción </label><br>
+            <textarea id="d" rows="5" style="width: 100%;" placeholder="Escribe aquí los detalles del evento"></textarea>
+        </div>
+
+        <div class="campo-grupo">
+            <label>Fecha y Hora</label><br>
+            <input type="datetime-local" id="f"><br><br>
+        </div>
+        
+        <button class="animated-button" onclick="enviar()">
+            <span class="text">REGISTRAR</span>
+        </button>
+    </div>
+
+    <script>
+        let urlImagenFinal = ""; 
+        const cloudName = "doccnluuv"; 
+        const presetName = "v9p2zrq1";
+
+        document.getElementById('input-foto').onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const status = document.getElementById('status-foto');
+            status.innerText = "⏳ Subiendo a Cloudinary...";
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', presetName);
+
+            try {
+                const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await res.json();
+                
+                if (data.secure_url) {
+                    urlImagenFinal = data.secure_url;
+                    
+                    const preview = document.getElementById('img-preview');
+                    preview.src = urlImagenFinal;
+                    preview.style.display = "block";
+                    status.innerText = "Imagen lista para el registro ^_^";
+                } else {
+                    throw new Error(data.error?.message || "Error al subir");
+                }
+            } catch (err) {
+                status.innerText = "❌ Error: " + err.message;
+                console.error("Error en Cloudinary:", err);
+            }
+        };
+
+        async function enviar() {
+            const t = document.getElementById('t').value;
+            const d = document.getElementById('d').value;
+            const f = document.getElementById('f').value;
+
+            if(!t || !d || !f) {
+                alert("Por favor, rellena todos los campos");
+                return;
+            }
+
+            const datos = {
+                titulo: t,
+                descripcion: d,
+                fecha: f,
+                imagen: urlImagenFinal 
+            };
+
+            try {
+                const res = await fetch('http://192.168.1.8:3000/api/eventos', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(datos)
+                });
+                const json = await res.json();
+                alert("¡Éxito! " + json.mensaje);
+            } catch (error) {
+                console.error("Error:", error);
+                alert("No se pudo conectar con el servidor local.");
+            }
+        }
+    </script>
+</body>
+</html>

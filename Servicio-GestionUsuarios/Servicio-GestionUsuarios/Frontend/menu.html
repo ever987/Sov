@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sov — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="dashboard-body">
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🏘️</div>
+      <span>Sov</span>
+    </div>
+
+    
+    <nav id="nav-vecino">
+      <div class="nav-section-label">Mi comunidad</div>
+      <a href="#" class="nav-item active" onclick="showSection('inicio')">
+        <span class="nav-icon">🏠</span> Inicio
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('anuncios')">
+        <span class="nav-icon">📢</span> Anuncios
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('visitas')">
+        <span class="nav-icon">🚗</span> Mis visitas
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('reportes')">
+        <span class="nav-icon">⚠️</span> Reportar incidencia
+      </a>
+      <div class="nav-section-label">Mi cuenta</div>
+      <a href="#" class="nav-item" onclick="showSection('perfil')">
+        <span class="nav-icon">👤</span> Mi perfil
+      </a>
+    </nav>
+
+    
+    <nav id="nav-admin" style="display:none">
+      <div class="nav-section-label">Panel general</div>
+      <a href="#" class="nav-item active" onclick="showSection('inicio')">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('residentes')">
+        <span class="nav-icon">👥</span> Residentes
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('accesos')">
+        <span class="nav-icon">🔐</span> Control de accesos
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('anuncios')">
+        <span class="nav-icon">📢</span> Publicar anuncios
+      </a>
+      <div class="nav-section-label">Sistema</div>
+      <a href="#" class="nav-item" onclick="showSection('perfil')">
+        <span class="nav-icon">⚙️</span> Configuración
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">
+        <span>🚪</span> Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  
+  <main class="main-content">
+
+    
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="page-title">Inicio</h1>
+        <span class="breadcrumb">Lomas del Campo</span>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip" id="user-chip">
+          <div class="user-avatar" id="user-avatar">?</div>
+          <span id="user-name-display">Cargando...</span>
+          <span class="role-badge" id="role-badge">—</span>
+        </div>
+      </div>
+    </header>
+
+    
+    <section class="section active" id="section-inicio">
+      <div class="welcome-banner">
+        <div class="welcome-text">
+          <h2>Bienvenido, <span id="welcome-name">vecino</span> 👋</h2>
+          <p>Aquí tienes un resumen de tu comunidad hoy</p>
+        </div>
+        <div class="welcome-emoji">🏘️</div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="dash-card">
+          <div class="dash-card-icon">📢</div>
+          <div class="dash-card-info">
+            <div class="dash-card-num">3</div>
+            <div class="dash-card-label">Anuncios nuevos</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon">🚗</div>
+          <div class="dash-card-info">
+            <div class="dash-card-num">1</div>
+            <div class="dash-card-label">Visita pendiente</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon">🔒</div>
+          <div class="dash-card-info">
+            <div class="dash-card-num">OK</div>
+            <div class="dash-card-label">Seguridad activa</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-icon">🌤️</div>
+          <div class="dash-card-info">
+            <div class="dash-card-num">22°</div>
+            <div class="dash-card-label">Toluca hoy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recent-box">
+        <h3 class="box-title">Actividad reciente</h3>
+        <div class="activity-list">
+          <div class="activity-item"><span class="act-icon">🔑</span><span class="act-text">Iniciaste sesión correctamente</span><span class="act-time">Ahora</span></div>
+          <div class="activity-item"><span class="act-icon">📢</span><span class="act-text">Nuevo anuncio: Junta vecinal el viernes</span><span class="act-time">Hace 2h</span></div>
+          <div class="activity-item"><span class="act-icon">🚗</span><span class="act-text">Visita registrada para mañana</span><span class="act-time">Ayer</span></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="section-anuncios">
+      <div class="section-header">
+        <h2>Anuncios de la comunidad</h2>
+      </div>
+      <div class="anuncio-list">
+        <div class="anuncio-card">
+          <div class="anuncio-tag">📌 Importante</div>
+          <h3>Junta vecinal — Viernes 21 marzo</h3>
+          <p>Se convoca a todos los residentes a la junta ordinaria en el área común a las 7:00 PM.</p>
+          <span class="anuncio-date">Hace 2 horas</span>
+        </div>
+        <div class="anuncio-card">
+          <div class="anuncio-tag">🔧 Mantenimiento</div>
+          <h3>Corte de agua programado</h3>
+          <p>El día sábado 22 de marzo habrá corte de agua de 8:00 AM a 12:00 PM por mantenimiento de tubería.</p>
+          <span class="anuncio-date">Hace 1 día</span>
+        </div>
+        <div class="anuncio-card">
+          <div class="anuncio-tag">🎉 Evento</div>
+          <h3>Convivio de primavera</h3>
+          <p>¡Los invitamos al convivio de primavera el domingo 23 a las 4 PM en el jardín central!</p>
+          <span class="anuncio-date">Hace 2 días</span>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="section" id="section-visitas">
+      <div class="section-header">
+        <h2>Mis visitas</h2>
+        <button class="btn-primary">+ Registrar visita</button>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon">🚗</div>
+        <p>No tienes visitas registradas aún.</p>
+        <small>Usa el botón de arriba para registrar una.</small>
+      </div>
+    </section>
+
+    
+    <section class="section" id="section-reportes">
+      <div class="section-header">
+        <h2>Reportar incidencia</h2>
+      </div>
+      <div class="report-form-box">
+        <div class="field">
+          <label>Tipo de incidencia</label>
+          <div class="input-wrap">
+            <select class="select-field">
+              <option>Seguridad</option>
+              <option>Mantenimiento</option>
+              <option>Ruido</option>
+              <option>Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Descripción</label>
+          <textarea class="textarea-field" placeholder="Describe la incidencia con detalle..." rows="4"></textarea>
+        </div>
+        <button class="btn-primary">Enviar reporte</button>
+      </div>
+    </section>
+
+    
+    <section class="section" id="section-residentes">
+      <div class="section-header">
+        <h2>Gestión de residentes</h2>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon">👥</div>
+        <p>Lista de residentes próximamente.</p>
+        <small>Se conectará con el endpoint GET /api/auth/profile</small>
+      </div>
+    </section>
+
+    
+    <section class="section" id="section-accesos">
+      <div class="section-header">
+        <h2>Control de accesos</h2>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon">🔐</div>
+        <p>Módulo de accesos próximamente.</p>
+      </div>
+    </section>
+
+   
+    <section class="section" id="section-perfil">
+      <div class="section-header">
+        <h2>Mi perfil</h2>
+      </div>
+      <div class="profile-box">
+        <div class="profile-avatar" id="profile-avatar">?</div>
+        <div class="profile-info">
+          <div class="field">
+            <label>Nombre</label>
+            <div class="input-wrap">
+              <input type="text" id="profile-name" placeholder="Tu nombre"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>Correo</label>
+            <div class="input-wrap">
+              <input type="email" id="profile-email" placeholder="correo@ejemplo.com"/>
+            </div>
+          </div>
+          <div class="field">
+            <label>Nueva contraseña</label>
+            <div class="input-wrap">
+              <input type="password" id="profile-password" placeholder="Dejar vacío para no cambiar"/>
+            </div>
+          </div>
+          <div class="error-msg" id="profile-error"></div>
+          <div class="profile-actions">
+            <button class="btn-primary" onclick="updateProfile()">Guardar cambios</button>
+            <button class="btn-danger" onclick="openDeleteModal()">🗑 Eliminar cuenta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal-box">
+      <div class="modal-icon">⚠️</div>
+      <h3>¿Eliminar tu cuenta?</h3>
+      <p>Esta acción es <strong>irreversible</strong>. Se borrarán todos tus datos de Lomas del Campo.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeDeleteModal()">Cancelar</button>
+        <button class="btn-danger" id="confirmDeleteBtn" onclick="deleteAccount()">
+          <span class="btn-text">Sí, eliminar</span>
+          <span class="btn-loader" style="display:none">⏳ Eliminando...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Listo</span>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

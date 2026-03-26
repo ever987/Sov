@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoMap — Servicio de Geolocalización</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🗺</div>
+      Geo<span>Map</span>
+    </div>
+    <!-- Buscador LocationIQ -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Buscar dirección o lugar..."
+        oninput="buscarDireccion()" autocomplete="off" />
+      <div id="search-results" class="search-results" style="display:none"></div>
+    </div>
+    <div class="status-bar">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">Sin señal</span>
+    </div>
+  </header>
+
+  <!-- ── MAPA ── -->
+  <div id="map"></div>
+
+  <!-- ── PANEL LATERAL ── -->
+  <div class="panel">
+
+    <!-- Tarjeta: Ubicación -->
+    <div class="card">
+      <div class="card-title">📡 Mi Ubicación</div>
+      <button class="btn btn-primary" id="btn-ubicacion" onclick="obtenerUbicacion()">
+        📍 Obtener Ubicación
+      </button>
+    </div>
+
+    <!-- Tarjeta: Coordenadas -->
+    <div class="card" id="coords-card" style="display:none">
+      <div class="card-title">🛰 Coordenadas</div>
+      <div class="coords-display">
+        <span>LAT</span> <span id="coord-lat">—</span><br>
+        <span>LNG</span> <span id="coord-lng">—</span>
+      </div>
+      <div class="accuracy-badge">
+        🎯 Precisión: <span id="coord-acc">—</span>
+      </div>
+      <div id="coord-address-row" style="display:none;margin-top:8px;font-size:0.78rem;color:var(--text-muted);line-height:1.4">
+        📍 <span id="coord-address"></span>
+      </div>
+    </div>
+
+    <!-- Tarjeta: Lugares de interés -->
+    <div class="card" id="lugares-card" style="display:none">
+      <div class="card-title">📌 Lugares Cercanos</div>
+      <div id="lugares-lista"></div>
+    </div>
+
+    <!-- Tarjeta: Reportes comunitarios -->
+    <div class="card">
+      <div class="card-title">⚠️ Reportar a la Comunidad</div>
+      <div class="reporte-form">
+        <select id="reporte-tipo">
+          <option value="">— Tipo de incidente —</option>
+          <option value="trafico">🚦 Tráfico</option>
+          <option value="accidente">⚠️ Accidente</option>
+          <option value="policia">🚔 Policía</option>
+          <option value="obra">🚧 Obra en vía</option>
+          <option value="peligro">❗ Peligro</option>
+        </select>
+        <textarea id="reporte-desc" placeholder="Descripción (opcional)..."></textarea>
+        <button class="btn btn-danger" onclick="enviarReporte()">📢 Enviar Reporte</button>
+      </div>
+      <div id="reportes-tags" style="margin-top:8px"></div>
+    </div>
+
+  </div>
+
+  <!-- ── BOTTOM BAR ── -->
+  <div class="bottom-bar">
+    <button class="btn btn-outline" onclick="centrarMapa()">🎯 Centrar</button>
+    <button class="btn btn-outline" onclick="compartirUbicacion()">📤 Compartir</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- App JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
